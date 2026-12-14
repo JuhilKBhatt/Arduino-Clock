@@ -145,12 +145,9 @@ void initNetworkAndMqtt() {
   WiFi.setAutoReconnect(true);
 
 #ifdef USE_STATIC_IP
-  IPAddress ip(Config::STATIC_IP_BYTES[0], Config::STATIC_IP_BYTES[1],
-               Config::STATIC_IP_BYTES[2], Config::STATIC_IP_BYTES[3]);
-  IPAddress gw(Config::GATEWAY_BYTES[0], Config::GATEWAY_BYTES[1],
-               Config::GATEWAY_BYTES[2], Config::GATEWAY_BYTES[3]);
-  IPAddress sn(Config::SUBNET_BYTES[0], Config::SUBNET_BYTES[1],
-               Config::SUBNET_BYTES[2], Config::SUBNET_BYTES[3]);
+  IPAddress ip(SECRET_STATIC_IP);
+  IPAddress gw(SECRET_GATEWAY);
+  IPAddress sn(SECRET_SUBNET);
   WiFi.config(ip, gw, sn);
 #endif
 

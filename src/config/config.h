@@ -6,25 +6,10 @@
 
 namespace Config {
 
-// Network & MQTT (override in secrets.h if needed)
-#ifndef MQTT_BROKER_HOST
-#define MQTT_BROKER_HOST "192.168.1.100"
-#endif
-#ifndef MQTT_BROKER_PORT
-#define MQTT_BROKER_PORT 1883
-#endif
-#ifndef MQTT_TOPIC_PREFIX
-#define MQTT_TOPIC_PREFIX "esp32clock"
-#endif
-
+// Network & MQTT
 constexpr const char* MQTT_HOST = MQTT_BROKER_HOST;
 constexpr uint16_t MQTT_PORT = MQTT_BROKER_PORT;
 constexpr const char* TOPIC_PREFIX = MQTT_TOPIC_PREFIX;
-
-// Target ESP32 static IP (define USE_STATIC_IP in secrets.h to enforce 192.168.1.220)
-constexpr uint8_t STATIC_IP_BYTES[4] = {192, 168, 1, 220};
-constexpr uint8_t GATEWAY_BYTES[4] = {192, 168, 1, 1};
-constexpr uint8_t SUBNET_BYTES[4] = {255, 255, 255, 0};
 
 // I2C & LCD
 constexpr uint8_t I2C_SDA_PIN = 13;
